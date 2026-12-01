@@ -1,6 +1,16 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { ArrowLeft, Crosshair, AlertTriangle, Lightbulb, Layers, BarChart3, CheckCircle } from 'lucide-react';
+import {
+  ArrowLeft,
+  ChevronLeft,
+  ChevronRight,
+  Crosshair,
+  AlertTriangle,
+  Lightbulb,
+  Layers,
+  BarChart3,
+  CheckCircle,
+} from 'lucide-react';
 import { getDossiers, DossierItem } from '../data/contentLoader';
 
 interface CaseStudyDetailPageProps {
@@ -31,10 +41,15 @@ function parseMarkdownTable(md?: string): { headers: string[]; rows: string[][] 
 export const CaseStudyDetailPage: React.FC<CaseStudyDetailPageProps> = ({ onLockTarget }) => {
   const { slug } = useParams<{ slug: string }>();
   const dossiers: DossierItem[] = getDossiers();
+  const [currentSlide, setCurrentSlide] = useState(0);
 
   const dossier = dossiers.find(
     (item) => item.slug === slug || item.id === slug
   );
+
+  useEffect(() => {
+    setCurrentSlide(0);
+  }, [slug]);
 
   if (!dossier) {
     return (
@@ -52,6 +67,18 @@ export const CaseStudyDetailPage: React.FC<CaseStudyDetailPageProps> = ({ onLock
       </div>
     );
   }
+
+  const images = (dossier.heroImages || []).filter(Boolean);
+  const hasMultipleImages = images.length > 1;
+  const activeIndex = images.length > 0 ? currentSlide % images.length : 0;
+
+  const prevSlide = () => {
+    setCurrentSlide((prev) => (prev - 1 + images.length) % images.length);
+  };
+
+  const nextSlide = () => {
+    setCurrentSlide((prev) => (prev + 1) % images.length);
+  };
 
   const categoryLabel = dossier.category || dossier.tags?.[0];
   const parsedTable = parseMarkdownTable(dossier.whatChangedTable) || dossier.impactTable || null;
@@ -130,14 +157,65 @@ export const CaseStudyDetailPage: React.FC<CaseStudyDetailPageProps> = ({ onLock
           </div>
         )}
 
-        {/* Optional Hero Image */}
-        {dossier.heroImages && dossier.heroImages.length > 0 && dossier.heroImages[0] && (
-          <div className="mb-10 overflow-hidden rounded-xl border border-white/10 bg-[#0A1931]">
-            <img
-              src={dossier.heroImages[0]}
-              alt={dossier.title}
-              className="w-full object-cover max-h-[480px]"
-            />
+        {/* Hero Image / Interactive Multi-Image Slider */}
+        {images.length > 0 && (
+          <div className="mb-10 overflow-hidden rounded-xl border border-white/15 bg-[#0A1931] shadow-2xl">
+            <div className="relative aspect-video w-full bg-[#071326]">
+              <img
+                src={images[activeIndex]}
+                alt={`${dossier.title} — Slide ${activeIndex + 1}`}
+                className="h-full w-full object-contain"
+              />
+
+              {hasMultipleImages && (
+                <>
+                  <button
+                    type="button"
+                    onClick={prevSlide}
+                    aria-label="Previous slide"
+                    className="absolute left-3 top-1/2 -translate-y-1/2 flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-[#071326]/90 text-white hover:border-[#00D080] hover:text-[#00D080] transition-colors"
+                  >
+                    <ChevronLeft className="h-5 w-5" />
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={nextSlide}
+                    aria-label="Next slide"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-[#071326]/90 text-white hover:border-[#00D080] hover:text-[#00D080] transition-colors"
+                  >
+                    <ChevronRight className="h-5 w-5" />
+                  </button>
+
+                  <div className="absolute top-3 right-3 rounded border border-white/20 bg-[#071326]/90 px-2.5 py-1 font-mono text-xs font-semibold text-[#00D080]">
+                    0{activeIndex + 1} / 0{images.length}
+                  </div>
+                </>
+              )}
+            </div>
+
+            {hasMultipleImages && (
+              <div className="flex items-center justify-between border-t border-white/10 bg-[#0A1931] px-4 py-3">
+                <span className="font-mono text-xs text-white/60 uppercase tracking-wider">
+                  Slide {activeIndex + 1} of {images.length}
+                </span>
+                <div className="flex items-center gap-2">
+                  {images.map((_, idx) => (
+                    <button
+                      key={idx}
+                      type="button"
+                      onClick={() => setCurrentSlide(idx)}
+                      aria-label={`Go to slide ${idx + 1}`}
+                      className={`h-2.5 rounded-full transition-all ${
+                        idx === activeIndex
+                          ? 'w-7 bg-[#00D080]'
+                          : 'w-2.5 bg-white/25 hover:bg-white/50'
+                      }`}
+                    />
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
         )}
 
