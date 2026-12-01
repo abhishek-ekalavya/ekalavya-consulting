@@ -1,10 +1,31 @@
 import React from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { ArrowLeft, Shield, Award, CheckCircle, Crosshair } from 'lucide-react';
+import { ArrowLeft, Crosshair, AlertTriangle, Lightbulb, Layers, BarChart3, CheckCircle } from 'lucide-react';
 import { getDossiers, DossierItem } from '../data/contentLoader';
 
 interface CaseStudyDetailPageProps {
   onLockTarget?: () => void;
+}
+
+function parseMarkdownTable(md?: string): { headers: string[]; rows: string[][] } | null {
+  if (!md) return null;
+  const lines = md
+    .split('\n')
+    .map((l) => l.trim())
+    .filter((l) => l.startsWith('|') && l.endsWith('|'));
+
+  if (lines.length < 3) return null;
+
+  const parseRow = (line: string) =>
+    line
+      .slice(1, -1)
+      .split('|')
+      .map((cell) => cell.replace(/\*\*/g, '').trim());
+
+  const headers = parseRow(lines[0]);
+  const rows = lines.slice(2).map(parseRow);
+
+  return { headers, rows };
 }
 
 export const CaseStudyDetailPage: React.FC<CaseStudyDetailPageProps> = ({ onLockTarget }) => {
@@ -32,10 +53,21 @@ export const CaseStudyDetailPage: React.FC<CaseStudyDetailPageProps> = ({ onLock
     );
   }
 
+  const categoryLabel = dossier.category || dossier.tags?.[0];
+  const parsedTable = parseMarkdownTable(dossier.whatChangedTable) || dossier.impactTable || null;
+
+  const executionItems: string[] = dossier.executionText
+    ? dossier.executionText.split('\n').map((line) => line.trim()).filter(Boolean)
+    : dossier.execution || [];
+
+  const stuckItems: string[] = dossier.challenge
+    ? dossier.challenge.split('\n').map((line) => line.trim()).filter(Boolean)
+    : [];
+
   return (
     <article className="min-h-screen bg-[#071326] text-white pt-24 pb-24">
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-        
+
         {/* Navigation */}
         <div className="mb-8">
           <Link
@@ -47,33 +79,50 @@ export const CaseStudyDetailPage: React.FC<CaseStudyDetailPageProps> = ({ onLock
 
           <div className="flex flex-wrap items-center gap-3 mb-4">
             <span className="rounded border border-white/20 bg-white/5 px-2.5 py-1 font-mono text-xs font-semibold text-white/80 tracking-wider uppercase">
-              DOSSIER // {dossier.id || 'CLASSIFIED'}
+              ENTRY {dossier.id || '01'}
             </span>
-            {dossier.status && (
+            {categoryLabel && (
               <span className="rounded border border-[#00D080]/40 bg-[#00D080]/10 px-2.5 py-1 font-mono text-xs text-[#00D080] tracking-wider uppercase">
-                {dossier.status}
+                {categoryLabel}
               </span>
             )}
-            {dossier.tags?.map((tag) => (
-              <span key={tag} className="font-mono text-xs text-white/50 tracking-wider uppercase">
-                &bull; {tag}
-              </span>
-            ))}
           </div>
 
           <h1 className="font-cinzel text-3xl font-black sm:text-5xl text-white tracking-tight">
             {dossier.title}
           </h1>
-          <p className="mt-4 text-base sm:text-xl text-white/70 leading-relaxed max-w-3xl">
+          <p className="mt-4 text-base sm:text-xl text-white/75 leading-relaxed max-w-3xl">
             {dossier.subtitle}
           </p>
+
+          {/* Scope & Client Note Metadata */}
+          {(dossier.scope || dossier.clientNote) && (
+            <div className="mt-6 rounded-xl border border-white/10 bg-[#0A1931] p-4 sm:p-5 space-y-2 text-sm text-white/80">
+              {dossier.scope && (
+                <div>
+                  <span className="font-mono text-xs font-bold text-[#00D080] uppercase tracking-wider mr-2">
+                    Scope:
+                  </span>
+                  <span>{dossier.scope}</span>
+                </div>
+              )}
+              {dossier.clientNote && (
+                <div>
+                  <span className="font-mono text-xs font-bold text-[#00D080] uppercase tracking-wider mr-2">
+                    Note:
+                  </span>
+                  <span className="text-white/75">{dossier.clientNote}</span>
+                </div>
+              )}
+            </div>
+          )}
         </div>
 
-        {/* Outcome Box */}
+        {/* Optional Outcome Box */}
         {dossier.outcome && (
-          <div className="mb-12 rounded-xl border border-[#00D080]/40 bg-[#00D080]/10 p-6 sm:p-8">
+          <div className="mb-10 rounded-xl border border-[#00D080]/40 bg-[#00D080]/10 p-6 sm:p-8">
             <span className="font-mono text-xs font-bold text-[#00D080] uppercase tracking-widest block mb-1">
-              PRIMARY OUTCOME METRIC
+              KEY OUTCOME
             </span>
             <div className="font-cinzel text-2xl sm:text-3xl font-extrabold text-white">
               {dossier.outcome}
@@ -81,9 +130,9 @@ export const CaseStudyDetailPage: React.FC<CaseStudyDetailPageProps> = ({ onLock
           </div>
         )}
 
-        {/* Image Display */}
+        {/* Optional Hero Image */}
         {dossier.heroImages && dossier.heroImages.length > 0 && dossier.heroImages[0] && (
-          <div className="mb-12 overflow-hidden rounded-xl border border-white/10 bg-[#0A1931]">
+          <div className="mb-10 overflow-hidden rounded-xl border border-white/10 bg-[#0A1931]">
             <img
               src={dossier.heroImages[0]}
               alt={dossier.title}
@@ -92,56 +141,145 @@ export const CaseStudyDetailPage: React.FC<CaseStudyDetailPageProps> = ({ onLock
           </div>
         )}
 
-        {/* Content Modules */}
-        <div className="space-y-12 border-t border-white/10 pt-10">
-          
-          {/* Section: Context */}
+        {/* 6 Standard Case Study Sections */}
+        <div className="space-y-8 border-t border-white/10 pt-10">
+
+          {/* 1. THE CONTEXT */}
           {dossier.context && (
             <section className="bg-[#0A1931] border border-white/10 rounded-xl p-6 sm:p-8">
-              <h2 className="font-cinzel text-lg sm:text-xl font-bold text-white mb-4 flex items-center gap-2">
-                <Crosshair className="h-5 w-5 text-[#00D080]" />
-                Context & Operational Scope
+              <h2 className="font-mono text-xs sm:text-sm font-bold tracking-[0.18em] text-[#00D080] uppercase mb-4 flex items-center gap-2">
+                <Crosshair className="h-4 w-4" />
+                THE CONTEXT
               </h2>
-              <div className="text-white/80 font-sans text-sm sm:text-base leading-relaxed whitespace-pre-line">
+              <div className="text-white/85 font-sans text-sm sm:text-base leading-relaxed whitespace-pre-line">
                 {dossier.context}
               </div>
             </section>
           )}
 
-          {/* Section: The Challenge */}
-          {dossier.challenge && (
+          {/* 2. WHAT WAS STUCK */}
+          {stuckItems.length > 0 && (
             <section className="bg-[#0A1931] border border-white/10 rounded-xl p-6 sm:p-8">
-              <h2 className="font-cinzel text-lg sm:text-xl font-bold text-white mb-4 flex items-center gap-2">
-                <Shield className="h-5 w-5 text-[#00D080]" />
-                The Challenge
+              <h2 className="font-mono text-xs sm:text-sm font-bold tracking-[0.18em] text-[#00D080] uppercase mb-4 flex items-center gap-2">
+                <AlertTriangle className="h-4 w-4" />
+                WHAT WAS STUCK
               </h2>
-              <div className="text-white/80 font-sans text-sm sm:text-base leading-relaxed whitespace-pre-line">
-                {dossier.challenge}
-              </div>
+              <ul className="space-y-3 text-white/85 text-sm sm:text-base leading-relaxed">
+                {stuckItems.map((item, i) => (
+                  <li key={i} className="flex items-start gap-3">
+                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#00D080]" />
+                    <span>{item.replace(/^[-•*]\s*/, '')}</span>
+                  </li>
+                ))}
+              </ul>
             </section>
           )}
 
-          {/* Section: Core Concept & Strategy */}
+          {/* 3. THE IDEA */}
           {dossier.concept && (
-            <section className="bg-[#0A1931] border border-white/10 rounded-xl p-6 sm:p-8">
-              <h2 className="font-cinzel text-lg sm:text-xl font-bold text-white mb-4 flex items-center gap-2">
-                <Award className="h-5 w-5 text-[#00D080]" />
-                Strategic Blueprint
+            <section className="bg-[#0A1931] border border-[#00D080]/30 rounded-xl p-6 sm:p-8">
+              <h2 className="font-mono text-xs sm:text-sm font-bold tracking-[0.18em] text-[#00D080] uppercase mb-4 flex items-center gap-2">
+                <Lightbulb className="h-4 w-4" />
+                THE IDEA
               </h2>
-              <div className="text-white/80 font-sans text-sm sm:text-base leading-relaxed whitespace-pre-line">
+              <div className="text-white/90 font-sans text-sm sm:text-base leading-relaxed whitespace-pre-line">
                 {dossier.concept}
               </div>
             </section>
           )}
 
-          {/* Section: The Advantage */}
+          {/* 4. WHAT WE DID */}
+          {executionItems.length > 0 && (
+            <section className="bg-[#0A1931] border border-white/10 rounded-xl p-6 sm:p-8">
+              <h2 className="font-mono text-xs sm:text-sm font-bold tracking-[0.18em] text-[#00D080] uppercase mb-4 flex items-center gap-2">
+                <Layers className="h-4 w-4" />
+                {dossier.executionHeading || 'WHAT WE DID'}
+              </h2>
+              <ul className="space-y-3.5 text-white/85 text-sm sm:text-base leading-relaxed">
+                {executionItems.map((line, i) => {
+                  const cleanLine = line.replace(/^[-•*]\s*/, '');
+                  const dotIdx = cleanLine.indexOf('. ');
+                  if (dotIdx > 0 && dotIdx < 45) {
+                    const lead = cleanLine.slice(0, dotIdx + 1);
+                    const rest = cleanLine.slice(dotIdx + 2);
+                    return (
+                      <li key={i} className="flex items-start gap-3">
+                        <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#00D080]" />
+                        <span>
+                          <strong className="text-white font-semibold">{lead}</strong> {rest}
+                        </span>
+                      </li>
+                    );
+                  }
+                  return (
+                    <li key={i} className="flex items-start gap-3">
+                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#00D080]" />
+                      <span>{cleanLine}</span>
+                    </li>
+                  );
+                })}
+              </ul>
+            </section>
+          )}
+
+          {/* 5. WHAT CHANGED (Responsive Table) */}
+          {parsedTable && parsedTable.headers.length > 0 && (
+            <section className="bg-[#0A1931] border border-white/10 rounded-xl p-6 sm:p-8">
+              <h2 className="font-mono text-xs sm:text-sm font-bold tracking-[0.18em] text-[#00D080] uppercase mb-5 flex items-center gap-2">
+                <BarChart3 className="h-4 w-4" />
+                {dossier.tableHeading || 'WHAT CHANGED'}
+              </h2>
+              <div className="overflow-x-auto rounded-lg border border-white/10">
+                <table className="w-full text-left border-collapse">
+                  <thead>
+                    <tr className="bg-[#071326] border-b border-white/15">
+                      {parsedTable.headers.map((header, idx) => (
+                        <th
+                          key={idx}
+                          className={`px-4 py-3.5 font-mono text-xs font-bold uppercase tracking-wider ${
+                            idx === parsedTable.headers.length - 1
+                              ? 'text-[#00D080]'
+                              : 'text-white/80'
+                          }`}
+                        >
+                          {header}
+                        </th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-white/10 text-sm">
+                    {parsedTable.rows.map((row, rIdx) => (
+                      <tr key={rIdx} className="hover:bg-white/[0.02] transition-colors">
+                        {row.map((cell, cIdx) => (
+                          <td
+                            key={cIdx}
+                            className={`px-4 py-3.5 align-top leading-relaxed ${
+                              cIdx === 0
+                                ? 'font-semibold text-white'
+                                : cIdx === row.length - 1
+                                ? 'text-white font-medium'
+                                : 'text-white/65'
+                            }`}
+                          >
+                            {cell}
+                          </td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          )}
+
+          {/* 6. WHY IT WORKED */}
           {dossier.advantage && (
             <section className="bg-[#0A1931] border border-[#00D080]/30 rounded-xl p-6 sm:p-8">
-              <h2 className="font-cinzel text-lg sm:text-xl font-bold text-[#00D080] mb-4 flex items-center gap-2">
-                <CheckCircle className="h-5 w-5 text-[#00D080]" />
-                The Ekalavya Advantage
+              <h2 className="font-mono text-xs sm:text-sm font-bold tracking-[0.18em] text-[#00D080] uppercase mb-4 flex items-center gap-2">
+                <CheckCircle className="h-4 w-4" />
+                {dossier.advantageHeading || 'WHY IT WORKED'}
               </h2>
-              <div className="text-white/80 font-sans text-sm sm:text-base leading-relaxed whitespace-pre-line">
+              <div className="text-white/85 font-sans text-sm sm:text-base leading-relaxed whitespace-pre-line">
                 {dossier.advantage}
               </div>
             </section>
