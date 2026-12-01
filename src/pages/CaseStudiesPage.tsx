@@ -7,16 +7,29 @@ export const CaseStudiesPage: React.FC = () => {
   const dossiers: DossierItem[] = getDossiers();
   const [selectedTag, setSelectedTag] = useState<string>('ALL');
 
-  const allTags = ['ALL', ...Array.from(new Set(dossiers.flatMap(d => d.tags || [])))];
+  const allTags = [
+    'ALL',
+    ...Array.from(
+      new Set(
+        dossiers.flatMap((d) =>
+          d.category ? [d.category] : d.tags || []
+        )
+      )
+    ),
+  ];
 
-  const filteredDossiers = selectedTag === 'ALL'
-    ? dossiers
-    : dossiers.filter(d => d.tags?.includes(selectedTag));
+  const filteredDossiers =
+    selectedTag === 'ALL'
+      ? dossiers
+      : dossiers.filter(
+          (d) =>
+            d.category === selectedTag || d.tags?.includes(selectedTag)
+        );
 
   return (
     <div className="min-h-screen bg-[#071326] text-white pt-24 pb-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        
+
         {/* Navigation & Header */}
         <div className="mb-10">
           <Link
@@ -37,7 +50,7 @@ export const CaseStudiesPage: React.FC = () => {
           </p>
         </div>
 
-        {/* Tag Filters */}
+        {/* Category Filters */}
         {allTags.length > 2 && (
           <div className="flex flex-wrap gap-2 mb-12">
             {allTags.map((tag) => (
@@ -60,7 +73,8 @@ export const CaseStudiesPage: React.FC = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {filteredDossiers.map((study, idx) => {
             const displayImage = study.heroImages?.[0] || '';
-            const displayCategory = study.tags?.[0] || 'GTM & STRATEGY';
+            const displayCategory =
+              study.category || study.tags?.[0] || 'STRATEGY & EXECUTION';
             const dossierUrl = `/case-studies/${study.slug || study.id}`;
 
             return (
@@ -68,36 +82,31 @@ export const CaseStudiesPage: React.FC = () => {
                 key={study.id || study.slug || idx}
                 className="group flex flex-col justify-between rounded-xl border border-white/10 bg-[#0A1931] overflow-hidden transition-all duration-300 hover:border-[#00D080] hover:shadow-2xl hover:shadow-black/60"
               >
-                {/* Image Container */}
-                {displayImage && (
-                  <Link to={dossierUrl} className="block relative h-56 w-full overflow-hidden bg-[#071326]">
-                    <img
-                      src={displayImage}
-                      alt={study.title}
-                      className="h-full w-full object-cover grayscale contrast-125 transition-transform duration-500 group-hover:scale-105"
-                    />
-                    <div className="absolute inset-0 bg-[#0A1931]/60" />
-                    <div className="absolute top-4 left-4 z-10">
-                      <span className="rounded border border-white/20 bg-[#071326]/80 backdrop-blur-sm px-2.5 py-1 font-mono text-[10px] font-semibold text-white/80 tracking-wider uppercase">
-                        DOSSIER // {study.id || `0${idx + 1}`}
-                      </span>
-                    </div>
-                    {study.status && (
-                      <div className="absolute top-4 right-4 z-10">
-                        <span className="rounded border border-[#00D080]/40 bg-[#00D080]/10 backdrop-blur-sm px-2 py-0.5 font-mono text-[10px] text-[#00D080] tracking-wider uppercase">
-                          {study.status}
-                        </span>
-                      </div>
-                    )}
-                  </Link>
-                )}
+                <div>
+                  {/* Clean Full-Color 16:9 Image Container (No Overlays or Floating Badges) */}
+                  {displayImage && (
+                    <Link
+                      to={dossierUrl}
+                      className="block relative aspect-video w-full overflow-hidden bg-[#071326] border-b border-white/10"
+                    >
+                      <img
+                        src={displayImage}
+                        alt={study.title}
+                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                      />
+                    </Link>
+                  )}
 
-                <div className="p-6 sm:p-8 flex-1 flex flex-col justify-between">
-                  <div>
-                    <div className="flex items-center justify-between gap-3 mb-4">
+                  <div className="p-6 sm:p-8">
+                    {/* Consistent Header Row for Every Card */}
+                    <div className="flex items-start justify-between gap-3 mb-4">
                       <div className="flex items-center gap-3">
-                        <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] text-[#00D080]">
-                          {idx % 2 === 0 ? <Shield className="h-5 w-5" /> : <Award className="h-5 w-5" />}
+                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] text-[#00D080]">
+                          {idx % 2 === 0 ? (
+                            <Shield className="h-5 w-5" />
+                          ) : (
+                            <Award className="h-5 w-5" />
+                          )}
                         </div>
                         <div>
                           <Link to={dossierUrl}>
@@ -105,24 +114,15 @@ export const CaseStudiesPage: React.FC = () => {
                               {study.title}
                             </h2>
                           </Link>
-                          <span className="font-mono text-[10px] tracking-wider text-white/50 uppercase block">
+                          <span className="font-mono text-[10px] tracking-wider text-white/55 uppercase block mt-0.5">
                             {displayCategory}
                           </span>
                         </div>
                       </div>
 
-                      {!displayImage && (
-                        <div className="flex items-center gap-2">
-                          <span className="rounded border border-white/20 bg-[#071326]/80 px-2 py-0.5 font-mono text-[10px] font-semibold text-white/80 tracking-wider uppercase">
-                            DOSSIER // {study.id || `0${idx + 1}`}
-                          </span>
-                          {study.status && (
-                            <span className="rounded border border-[#00D080]/40 bg-[#00D080]/10 px-2 py-0.5 font-mono text-[10px] text-[#00D080] tracking-wider uppercase">
-                              {study.status}
-                            </span>
-                          )}
-                        </div>
-                      )}
+                      <span className="shrink-0 rounded border border-white/20 bg-[#071326] px-2.5 py-1 font-mono text-[10px] font-semibold text-white/80 tracking-wider uppercase">
+                        ENTRY // {study.id || `0${idx + 1}`}
+                      </span>
                     </div>
 
                     {study.outcome && (
@@ -136,22 +136,22 @@ export const CaseStudiesPage: React.FC = () => {
                       </div>
                     )}
 
-                    <p className="text-sm text-white/75 leading-relaxed mb-4">
+                    <p className="text-sm text-white/75 leading-relaxed">
                       {study.subtitle || study.context?.slice(0, 180)}
                     </p>
                   </div>
+                </div>
 
-                  <div className="pt-4 border-t border-white/10 flex items-center justify-between">
-                    <Link
-                      to={dossierUrl}
-                      className="font-mono text-xs text-[#00D080] font-semibold inline-flex items-center gap-1 group-hover:translate-x-1 transition-transform"
-                    >
-                      Read Full Dossier <ArrowUpRight className="h-4 w-4" />
-                    </Link>
-                    <span className="font-mono text-[10px] text-white/40 tracking-widest uppercase">
-                      VERIFIED
-                    </span>
-                  </div>
+                <div className="px-6 sm:px-8 pb-6 pt-4 border-t border-white/10 flex items-center justify-between">
+                  <Link
+                    to={dossierUrl}
+                    className="font-mono text-xs text-[#00D080] font-semibold inline-flex items-center gap-1 group-hover:translate-x-1 transition-transform"
+                  >
+                    Read Full Dossier <ArrowUpRight className="h-4 w-4" />
+                  </Link>
+                  <span className="font-mono text-[10px] text-white/40 tracking-widest uppercase">
+                    ENTRY {study.id || `0${idx + 1}`}
+                  </span>
                 </div>
               </article>
             );
