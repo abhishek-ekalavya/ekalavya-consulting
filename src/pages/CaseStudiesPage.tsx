@@ -3,6 +3,29 @@ import { ArrowLeft, ArrowUpRight, Shield, Award } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { getDossiers, DossierItem } from '../data/contentLoader';
 
+function getCardHighlight(study: DossierItem): { label: string; text: string } | null {
+  if (study.outcome && study.outcome.trim()) {
+    return { label: 'KEY OUTCOME', text: study.outcome.trim() };
+  }
+
+  if (study.concept && study.concept.trim()) {
+    const firstLine = study.concept
+      .split('\n')
+      .map((line) => line.replace(/^[“"']+|[”"']+$/g, '').trim())
+      .find(Boolean);
+
+    if (firstLine) {
+      return { label: 'THE IDEA', text: firstLine };
+    }
+  }
+
+  if (study.scope && study.scope.trim()) {
+    return { label: 'SCOPE', text: study.scope.trim() };
+  }
+
+  return null;
+}
+
 export const CaseStudiesPage: React.FC = () => {
   const dossiers: DossierItem[] = getDossiers();
   const [selectedTag, setSelectedTag] = useState<string>('ALL');
@@ -77,6 +100,7 @@ export const CaseStudiesPage: React.FC = () => {
               study.category || study.tags?.[0] || 'STRATEGY & EXECUTION';
             const dossierUrl = `/case-studies/${study.slug || study.id}`;
             const entryCode = study.id || `0${idx + 1}`;
+            const highlight = getCardHighlight(study);
 
             return (
               <article
@@ -146,13 +170,13 @@ export const CaseStudiesPage: React.FC = () => {
                       </span>
                     </div>
 
-                    {study.outcome && (
+                    {highlight && (
                       <div className="mb-4 rounded-lg border border-[#00D080]/30 bg-[#00D080]/10 p-3">
                         <span className="font-mono text-[10px] font-semibold text-[#00D080] block uppercase tracking-wider">
-                          KEY OUTCOME
+                          {highlight.label}
                         </span>
                         <p className="font-cinzel text-sm sm:text-base font-bold text-white mt-0.5">
-                          {study.outcome}
+                          {highlight.text}
                         </p>
                       </div>
                     )}
