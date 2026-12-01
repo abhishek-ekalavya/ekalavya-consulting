@@ -3,29 +3,6 @@ import { ArrowLeft, ArrowUpRight, Shield, Award } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { getDossiers, DossierItem } from '../data/contentLoader';
 
-function getCardHighlight(study: DossierItem): { label: string; text: string } | null {
-  if (study.outcome && study.outcome.trim()) {
-    return { label: 'KEY OUTCOME', text: study.outcome.trim() };
-  }
-
-  if (study.concept && study.concept.trim()) {
-    const firstLine = study.concept
-      .split('\n')
-      .map((line) => line.replace(/^[“"']+|[”"']+$/g, '').trim())
-      .find(Boolean);
-
-    if (firstLine) {
-      return { label: 'THE IDEA', text: firstLine };
-    }
-  }
-
-  if (study.scope && study.scope.trim()) {
-    return { label: 'SCOPE', text: study.scope.trim() };
-  }
-
-  return null;
-}
-
 export const CaseStudiesPage: React.FC = () => {
   const dossiers: DossierItem[] = getDossiers();
   const [selectedTag, setSelectedTag] = useState<string>('ALL');
@@ -100,7 +77,6 @@ export const CaseStudiesPage: React.FC = () => {
               study.category || study.tags?.[0] || 'STRATEGY & EXECUTION';
             const dossierUrl = `/case-studies/${study.slug || study.id}`;
             const entryCode = study.id || `0${idx + 1}`;
-            const highlight = getCardHighlight(study);
 
             return (
               <article
@@ -108,7 +84,7 @@ export const CaseStudiesPage: React.FC = () => {
                 className="group flex flex-col justify-between rounded-xl border border-white/10 bg-[#0A1931] overflow-hidden transition-all duration-300 hover:border-[#00D080] hover:shadow-2xl hover:shadow-black/60"
               >
                 <div>
-                  {/* Dedicated Top 16:9 Visual Frame on Every Card (Keeps Both Columns Perfectly Aligned) */}
+                  {/* Dedicated Top 16:9 Visual Frame on Every Card */}
                   <Link
                     to={dossierUrl}
                     className="block relative aspect-video w-full overflow-hidden bg-[#071326] border-b border-white/10"
@@ -142,7 +118,7 @@ export const CaseStudiesPage: React.FC = () => {
                     )}
                   </Link>
 
-                  {/* Lower Content Half (Aligned Across All Cards) */}
+                  {/* Lower Content Half */}
                   <div className="p-6 sm:p-8">
                     <div className="flex items-start justify-between gap-3 mb-4">
                       <div className="flex items-center gap-3">
@@ -170,20 +146,22 @@ export const CaseStudiesPage: React.FC = () => {
                       </span>
                     </div>
 
-                    {highlight && (
-                      <div className="mb-4 rounded-lg border border-[#00D080]/30 bg-[#00D080]/10 p-3">
-                        <span className="font-mono text-[10px] font-semibold text-[#00D080] block uppercase tracking-wider">
-                          {highlight.label}
+                    {study.subtitle && (
+                      <p className="text-sm font-medium text-white/90 leading-relaxed mb-4">
+                        {study.subtitle}
+                      </p>
+                    )}
+
+                    {study.context && (
+                      <div className="border-t border-white/10 pt-4">
+                        <span className="font-mono text-[10px] font-bold tracking-[0.18em] text-[#00D080] uppercase block mb-2">
+                          THE CONTEXT
                         </span>
-                        <p className="font-cinzel text-sm sm:text-base font-bold text-white mt-0.5">
-                          {highlight.text}
+                        <p className="text-sm text-white/70 leading-relaxed line-clamp-4 whitespace-pre-line">
+                          {study.context}
                         </p>
                       </div>
                     )}
-
-                    <p className="text-sm text-white/75 leading-relaxed">
-                      {study.subtitle || study.context?.slice(0, 180)}
-                    </p>
                   </div>
                 </div>
 
