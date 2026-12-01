@@ -158,3 +158,27 @@ export const CaseStudiesPage: React.FC = () => {
                           {study.context}
                         </p>
                       </div>
+                    )}
+                  </div>
+                </div>
+
+                <div className="px-6 sm:px-8 pb-6 pt-4 border-t border-white/10 flex items-center justify-between">
+                  <Link
+                    to={dossierUrl}
+                    className="font-mono text-xs text-[#00D080] font-semibold inline-flex items-center gap-1 group-hover:translate-x-1 transition-transform"
+                  >
+                    Read Full Dossier <ArrowUpRight className="h-4 w-4" />
+                  </Link>
+                  <span className="font-mono text-[10px] text-white/40 tracking-widest uppercase">
+                    ENTRY {entryCode}
+                  </span>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+
+      </div>
+    </div>
+  );
+};
