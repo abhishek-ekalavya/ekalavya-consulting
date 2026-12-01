@@ -20,29 +20,81 @@ collections:
     create: true
     slug: "{{slug}}"
     fields:
-      - { label: "Entry Number (e.g. 01)", name: "id", widget: "string" }
-      - { label: "Slug / URL Identifier", name: "slug", widget: "string" }
-      - { label: "Brand / Entry Title", name: "title", widget: "string" }
-      - { label: "One-Line Hook / Subtitle", name: "subtitle", widget: "string" }
-      - { label: "Featured on Homepage & Services", name: "featured", widget: "boolean", default: false }
-      - { label: "Category", name: "category", widget: "string", required: false }
-      - { label: "Scope", name: "scope", widget: "string", required: false }
-      - { label: "Client / Engagement Note (e.g. Under NDA / Pitch concept)", name: "clientNote", widget: "string", required: false }
-      - { label: "Outcome Highlight Pill (Optional)", name: "outcome", widget: "string", required: false }
+      - label: "Entry Number (e.g. 01)"
+        name: "id"
+        widget: "string"
+      - label: "Slug / URL Identifier"
+        name: "slug"
+        widget: "string"
+      - label: "Brand / Entry Title"
+        name: "title"
+        widget: "string"
+      - label: "One-Line Hook / Subtitle"
+        name: "subtitle"
+        widget: "string"
+      - label: "Featured on Homepage & Services"
+        name: "featured"
+        widget: "boolean"
+        default: false
+      - label: "Category"
+        name: "category"
+        widget: "string"
+        required: false
+      - label: "Scope"
+        name: "scope"
+        widget: "string"
+        required: false
+      - label: "Client / Engagement Note (e.g. Under NDA / Pitch concept)"
+        name: "clientNote"
+        widget: "string"
+        required: false
+      - label: "Outcome Highlight Pill (Optional)"
+        name: "outcome"
+        widget: "string"
+        required: false
       - label: "Hero Images (Optional)"
         name: "heroImages"
         widget: "list"
         required: false
-        field: { label: "Image", name: "image", widget: "image" }
-      - { label: "1. THE CONTEXT", name: "context", widget: "text" }
-      - { label: "2. WHAT WAS STUCK", name: "challenge", widget: "text" }
-      - { label: "3. THE IDEA", name: "concept", widget: "text" }
-      - { label: "4. Section Heading (Default: WHAT WE DID)", name: "executionHeading", widget: "string", default: "WHAT WE DID", required: false }
-      - { label: "4. WHAT WE DID (Paste bullets or paragraphs)", name: "executionText", widget: "text", required: false }
-      - { label: "5. Table Heading (Default: WHAT CHANGED)", name: "tableHeading", widget: "string", default: "WHAT CHANGED", required: false }
-      - { label: "5. WHAT CHANGED Table (Copy & paste table directly from Word)", name: "whatChangedTable", widget: "markdown", required: false }
-      - { label: "6. Closing Heading (Default: WHY IT WORKED)", name: "advantageHeading", widget: "string", default: "WHY IT WORKED", required: false }
-      - { label: "6. WHY IT WORKED", name: "advantage", widget: "text" }
+        field:
+          label: "Image"
+          name: "image"
+          widget: "image"
+      - label: "1. THE CONTEXT"
+        name: "context"
+        widget: "text"
+      - label: "2. WHAT WAS STUCK"
+        name: "challenge"
+        widget: "text"
+      - label: "3. THE IDEA"
+        name: "concept"
+        widget: "text"
+      - label: "4. Section Heading (Default: WHAT WE DID)"
+        name: "executionHeading"
+        widget: "string"
+        default: "WHAT WE DID"
+        required: false
+      - label: "4. WHAT WE DID (Paste bullets or paragraphs)"
+        name: "executionText"
+        widget: "text"
+        required: false
+      - label: "5. Table Heading (Default: WHAT CHANGED)"
+        name: "tableHeading"
+        widget: "string"
+        default: "WHAT CHANGED"
+        required: false
+      - label: "5. WHAT CHANGED Table (Copy & paste table directly from Word)"
+        name: "whatChangedTable"
+        widget: "markdown"
+        required: false
+      - label: "6. Closing Heading (Default: WHY IT WORKED)"
+        name: "advantageHeading"
+        widget: "string"
+        default: "WHY IT WORKED"
+        required: false
+      - label: "6. WHY IT WORKED"
+        name: "advantage"
+        widget: "text"
 
   # ==========================================================
   # 2. BLOGS
@@ -55,65 +107,34 @@ collections:
     create: true
     slug: "{{slug}}"
     fields:
-      - { label: "Article Title", name: "title", widget: "string" }
-      - { label: "Slug / URL Identifier", name: "slug", widget: "string" }
-      - { label: "Category", name: "category", widget: "string", default: "GROWTH" }
-      - { label: "Publish Date", name: "date", widget: "datetime" }
-      - { label: "Short Description / Excerpt", name: "description", widget: "text" }
-      - { label: "Featured Cover Image", name: "image", widget: "image", required: false }
-      - { label: "Article Body (Markdown)", name: "body", widget: "markdown" }
+      - label: "Article Title"
+        name: "title"
+        widget: "string"
+      - label: "Slug / URL Identifier"
+        name: "slug"
+        widget: "string"
+      - label: "Category"
+        name: "category"
+        widget: "string"
+        default: "GROWTH"
+      - label: "Publish Date"
+        name: "date"
+        widget: "datetime"
+      - label: "Short Description / Excerpt"
+        name: "description"
+        widget: "text"
+      - label: "Featured Cover Image"
+        name: "image"
+        widget: "image"
+        required: false
+      - label: "Article Body (Markdown)"
+        name: "body"
+        widget: "markdown"
       - label: "FAQ Schema Questions"
         name: "faq"
         widget: "list"
         required: false
         fields:
-          - { label: "Question", name: "question", widget: "string" }
-          - { label: "Answer", name: "answer", widget: "text" }
-
-  # ==========================================================
-  # 3. PAGES
-  # ==========================================================
-  - name: "pages"
-    label: "Pages"
-    files:
-      - name: "home"
-        label: "Home Page"
-        file: "content/pages/home.json"
-        fields:
-          - { label: "Hero Badge", name: "hero_badge", widget: "string" }
-          - { label: "Hero Headline", name: "hero_headline", widget: "text" }
-          - { label: "Hero Sub-headline", name: "hero_sub", widget: "text" }
-          - { label: "Tagline (One Arrow...)", name: "about_title", widget: "string" }
-          - { label: "Primary CTA Button Text", name: "hero_cta", widget: "string" }
-          - { label: "Explore Arsenal Button Text", name: "explore_arsenal_cta", widget: "string" }
-          - label: "Founder Section (Homepage)"
-            name: "founder_section"
-            widget: "object"
-            fields:
-              - { label: "Top Label", name: "badge", widget: "string" }
-              - { label: "Founder Name", name: "name", widget: "string" }
-              - { label: "Founder Photo", name: "image", widget: "image", required: false }
-              - label: "Bio Paragraphs"
-                name: "bio_paragraphs"
-                widget: "list"
-                field: { label: "Paragraph", name: "paragraph", widget: "text" }
-              - { label: "Quote", name: "quote", widget: "text" }
-          - label: "Infographics (Shared with Services Page)"
-            name: "infographics"
-            widget: "object"
-            fields:
-              - { label: "Challenge Infographic Image", name: "challenge_image", widget: "image" }
-              - { label: "Challenge Image Alt Text", name: "challenge_alt", widget: "string" }
-              - { label: "Answer Infographic Image", name: "answer_image", widget: "image" }
-              - { label: "Answer Image Alt Text", name: "answer_alt", widget: "string" }
-          - label: "How We Work (Shared with Services Page)"
-            name: "how_we_work"
-            widget: "object"
-            fields:
-              - { label: "Section Title", name: "title", widget: "string" }
-              - { label: "Section Subtitle", name: "subtitle", widget: "text" }
-              - label: "Path 1 - The Long Game"
-                name: "path1"
-                widget: "object"
-                fields:
-                  - { label: "Top Label", name: "label", widget: "string
+          - label: "Question"
+            name: "question"
+            widget: "string"
