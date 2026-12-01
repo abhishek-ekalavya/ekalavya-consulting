@@ -189,14 +189,11 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onLockTarget }) => {
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto mb-12 sm:mb-16 max-w-3xl text-center">
             <span className="font-mono text-xs font-semibold tracking-[0.2em] text-[#00D080] uppercase block mb-3">
-              MECHANICS &amp; HESITATIONS
+              DIRECT ANSWERS
             </span>
             <h2 className="font-cinzel text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
-              Clearing The Fog
+              Frequently Asked Questions
             </h2>
-            <p className="mt-4 text-base text-white/75 sm:text-lg">
-              Direct answers on how we work, what we build, and where we fit.
-            </p>
           </div>
 
           <div className="space-y-4">
