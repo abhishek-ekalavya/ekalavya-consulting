@@ -289,16 +289,16 @@ export const CaseStudyDetailPage: React.FC<CaseStudyDetailPageProps> = ({ onLock
         {/* CTA Footer */}
         <div className="mt-16 text-center border-t border-white/10 pt-12">
           <h3 className="font-cinzel text-2xl font-bold text-white mb-4">
-            Ready to Architect Your Growth Engine?
+            Have a Growth Problem to Solve?
           </h3>
           <p className="text-white/70 max-w-lg mx-auto text-sm sm:text-base mb-6">
-            Senior leadership. Zero boilerplate agency overhead. Battlefield execution.
+            Work directly with senior marketing leadership. No agency layers.
           </p>
           <button
             onClick={onLockTarget}
             className="rounded bg-[#00D080] px-6 py-3 font-mono text-xs font-bold tracking-wider text-[#071326] uppercase hover:bg-[#00ba76] transition-colors"
           >
-            LOCK THE TARGET
+            BOOK A CALL
           </button>
         </div>
 
