@@ -97,10 +97,7 @@ export const CaseStudiesPage: React.FC = () => {
                       />
                     ) : (
                       <div className="relative h-full w-full flex flex-col justify-between p-6 sm:p-8 bg-[radial-gradient(circle_at_top_right,rgba(0,208,128,0.12),transparent_60%)]">
-                        <div className="flex items-center justify-between">
-                          <span className="rounded border border-[#00D080]/30 bg-[#00D080]/10 px-2.5 py-1 font-mono text-[10px] font-semibold text-[#00D080] tracking-widest uppercase">
-                            CASE DOSSIER // {entryCode}
-                          </span>
+                        <div className="flex items-center justify-end">
                           <span className="font-mono text-[10px] text-white/30 tracking-widest uppercase">
                             EKALAVYA VAULT
                           </span>
@@ -161,27 +158,3 @@ export const CaseStudiesPage: React.FC = () => {
                           {study.context}
                         </p>
                       </div>
-                    )}
-                  </div>
-                </div>
-
-                <div className="px-6 sm:px-8 pb-6 pt-4 border-t border-white/10 flex items-center justify-between">
-                  <Link
-                    to={dossierUrl}
-                    className="font-mono text-xs text-[#00D080] font-semibold inline-flex items-center gap-1 group-hover:translate-x-1 transition-transform"
-                  >
-                    Read Full Dossier <ArrowUpRight className="h-4 w-4" />
-                  </Link>
-                  <span className="font-mono text-[10px] text-white/40 tracking-widest uppercase">
-                    ENTRY {entryCode}
-                  </span>
-                </div>
-              </article>
-            );
-          })}
-        </div>
-
-      </div>
-    </div>
-  );
-};
