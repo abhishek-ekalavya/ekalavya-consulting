@@ -198,17 +198,25 @@ export interface DossierItem {
   featured?: boolean;
   outcome?: string;
   subtitle: string;
+  category?: string;
+  scope?: string;
+  clientNote?: string;
   tags?: string[];
-  status: string;
+  status?: string;
   heroImages?: string[];
   context: string;
   challenge: string;
   concept: string;
+  executionHeading?: string;
+  executionText?: string;
   execution?: string[];
+  tableHeading?: string;
+  whatChangedTable?: string;
   impactTable?: {
     headers: string[];
     rows: string[][];
   };
+  advantageHeading?: string;
   advantage: string;
 }
 
@@ -220,8 +228,8 @@ export const getServicesContent = (): ServicesContent => servicesData as Service
 export const getContactContent = (): ContactContent => contactData as ContactContent;
 
 /**
- * Clean Folder Loader:
- * Reads exclusively from content/case-studies/*.json
+- Clean Folder Loader:
+- Reads exclusively from content/case-studies/*.json
  */
 export const getDossiers = (): DossierItem[] => {
   const list: DossierItem[] = [];
