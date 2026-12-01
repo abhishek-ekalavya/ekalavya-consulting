@@ -1,7 +1,5 @@
 import React from 'react';
-import { InfographicsSection } from '../components/InfographicsSection';
 import { HowWeWork } from '../components/HowWeWork';
-import { TheArsenal } from '../components/TheArsenal';
 
 interface ServicesPageProps {
   onLockTarget: () => void;
@@ -13,12 +11,8 @@ interface ServicesPageProps {
 export const ServicesPage: React.FC<ServicesPageProps> = ({ onLockTarget }) => {
   return (
     <div className="bg-[#0A1931] min-h-screen">
-      {/* Infographics: The Challenge & The Answer */}
-      <InfographicsSection />
-      {/* Exactly matches landing page starting from Two Paths... till Book a Call button */}
+      {/* Starts directly with Three Parts, Simple Precision, Zero Waste through Book a Call */}
       <HowWeWork onLockTarget={onLockTarget} />
-      {/* Detailed Services Arsenal */}
-      <TheArsenal />
     </div>
   );
 };
