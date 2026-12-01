@@ -20,30 +20,29 @@ collections:
     create: true
     slug: "{{slug}}"
     fields:
-      - { label: "Index / ID", name: "id", widget: "string" }
+      - { label: "Entry Number (e.g. 01)", name: "id", widget: "string" }
       - { label: "Slug / URL Identifier", name: "slug", widget: "string" }
-      - { label: "Brand Title", name: "title", widget: "string" }
-      - { label: "Featured on Homepage", name: "featured", widget: "boolean", default: false }
-      - { label: "Outcome Metric", name: "outcome", widget: "string", required: false }
-      - { label: "Subtitle / Tagline", name: "subtitle", widget: "string" }
-      - { label: "Status Badge", name: "status", widget: "string" }
-      - label: "Tags / Categories"
-        name: "tags"
-        widget: "list"
-        required: false
-      - label: "Hero Slider Images"
+      - { label: "Brand / Entry Title", name: "title", widget: "string" }
+      - { label: "One-Line Hook / Subtitle", name: "subtitle", widget: "string" }
+      - { label: "Featured on Homepage & Services", name: "featured", widget: "boolean", default: false }
+      - { label: "Category", name: "category", widget: "string", required: false }
+      - { label: "Scope", name: "scope", widget: "string", required: false }
+      - { label: "Client / Engagement Note (e.g. Under NDA / Pitch concept)", name: "clientNote", widget: "string", required: false }
+      - { label: "Outcome Highlight Pill (Optional)", name: "outcome", widget: "string", required: false }
+      - label: "Hero Images (Optional)"
         name: "heroImages"
         widget: "list"
         required: false
-        field: { label: "Slide Image", name: "image", widget: "image" }
-      - { label: "Context & Background", name: "context", widget: "text" }
-      - { label: "The Challenge", name: "challenge", widget: "text" }
-      - { label: "Core Concept & Strategy", name: "concept", widget: "text" }
-      - label: "Execution Milestones"
-        name: "execution"
-        widget: "list"
-        required: false
-      - { label: "The Ekalavya Advantage", name: "advantage", widget: "text" }
+        field: { label: "Image", name: "image", widget: "image" }
+      - { label: "1. THE CONTEXT", name: "context", widget: "text" }
+      - { label: "2. WHAT WAS STUCK", name: "challenge", widget: "text" }
+      - { label: "3. THE IDEA", name: "concept", widget: "text" }
+      - { label: "4. Section Heading (Default: WHAT WE DID)", name: "executionHeading", widget: "string", default: "WHAT WE DID", required: false }
+      - { label: "4. WHAT WE DID (Paste bullets or paragraphs)", name: "executionText", widget: "text", required: false }
+      - { label: "5. Table Heading (Default: WHAT CHANGED)", name: "tableHeading", widget: "string", default: "WHAT CHANGED", required: false }
+      - { label: "5. WHAT CHANGED Table (Copy & paste table directly from Word)", name: "whatChangedTable", widget: "markdown", required: false }
+      - { label: "6. Closing Heading (Default: WHY IT WORKED)", name: "advantageHeading", widget: "string", default: "WHY IT WORKED", required: false }
+      - { label: "6. WHY IT WORKED", name: "advantage", widget: "text" }
 
   # ==========================================================
   # 2. BLOGS
@@ -208,66 +207,4 @@ collections:
                 name: "card_b"
                 widget: "object"
                 fields:
-                  - { label: "Top Label", name: "label", widget: "string" }
-                  - { label: "Card Title", name: "title", widget: "string" }
-                  - { label: "Description", name: "description", widget: "text" }
-                  - { label: "Button Text", name: "cta", widget: "string" }
-
-      - name: "about"
-        label: "About Us"
-        file: "content/pages/about.json"
-        fields:
-          - { label: "Breadcrumb Tag", name: "breadcrumb", widget: "string" }
-          - { label: "Page Title", name: "title", widget: "string" }
-          - { label: "Opening Line", name: "intro_line", widget: "string" }
-          - { label: "Bold Lead Sentence", name: "highlight_bold", widget: "text" }
-          - { label: "Supporting Sentence", name: "highlight_text", widget: "text" }
-          - label: "Body Paragraphs"
-            name: "paragraphs"
-            widget: "list"
-            field: { label: "Paragraph", name: "paragraph", widget: "text" }
-          - { label: "Tagline", name: "tagline", widget: "string" }
-          - { label: "Button Text", name: "cta_text", widget: "string" }
-          - { label: "Subtext Below Button", name: "cta_subtext", widget: "string" }
-
-      - name: "team"
-        label: "Our Team"
-        file: "content/pages/team.json"
-        fields:
-          - { label: "Breadcrumb Tag", name: "breadcrumb", widget: "string", required: false, default: "02 • COMMAND LEADERSHIP" }
-          - { label: "Page Title", name: "page_title", widget: "string", required: false, default: "Our Team" }
-          - { label: "Page Intro Description", name: "intro", widget: "text", required: false, default: "No junior account managers or layers of agency coordinators. You work directly with senior marketers and hands-on specialists who have spent over two decades building 360° campaigns and brand growth across global markets." }
-          - { label: "Founder Dossier Pill", name: "founder_pill", widget: "string", required: false, default: "01 • COMMAND • FOUNDER'S DOSSIER" }
-          - { label: "Show Surgical Strike Team Card", name: "show_strike_team", widget: "boolean", default: false }
-          - label: "Founder Dossier"
-            name: "founder"
-            widget: "object"
-            fields:
-              - { label: "Founder Name", name: "name", widget: "string" }
-              - { label: "Title / Role", name: "title", widget: "string" }
-              - { label: "Founder Photo", name: "image", widget: "image", required: false }
-              - label: "Bio Paragraphs"
-                name: "bio_paragraphs"
-                widget: "list"
-                field: { label: "Paragraph", name: "paragraph", widget: "text" }
-              - { label: "Founder Quote", name: "quote", widget: "text", required: false }
-              - label: "Stat Pills"
-                name: "stats"
-                widget: "list"
-                field: { label: "Stat Pill", name: "stat", widget: "string" }
-          - label: "Fractional CMO Council Card"
-            name: "council"
-            widget: "object"
-            fields:
-              - { label: "Badge", name: "badge", widget: "string" }
-              - { label: "Title", name: "title", widget: "string" }
-              - { label: "Unit / Subtitle", name: "unit", widget: "string" }
-              - { label: "Description", name: "description", widget: "text" }
-          - label: "Surgical Strike Team Card"
-            name: "strike_team"
-            widget: "object"
-            fields:
-              - { label: "Badge", name: "badge", widget: "string" }
-              - { label: "Title", name: "title", widget: "string" }
-              - { label: "Unit / Subtitle", name: "unit", widget: "string" }
-              - { label: "Description", name: "description", widget: "text" }
+                  - { label: "Top Label", name: "
