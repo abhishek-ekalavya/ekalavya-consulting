@@ -30,7 +30,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onLockTarget }) => {
         </h1>
 
         <p className="mt-6 max-w-3xl text-base leading-relaxed text-white/70 sm:text-lg">
-          {contact.subtitle || 'No automated ticketing queues. No junior gatekeepers. Direct connection to the Governor and executive operational desk.'}
+          No ticket queues. No junior staff in between. You talk directly to the founder.
         </p>
 
         <div className="my-12 h-px w-full bg-white/10" />
