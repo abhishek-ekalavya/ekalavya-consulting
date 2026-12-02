@@ -290,6 +290,7 @@ collections:
           - { label: "Page Intro Description", name: "intro", widget: "text", required: false, default: "No junior account managers or layers of agency coordinators. You work directly with senior marketers and hands-on specialists who have spent over two decades building 360° campaigns and brand growth across global markets." }
           - { label: "Founder Dossier Pill", name: "founder_pill", widget: "string", required: false, default: "01 • COMMAND • FOUNDER'S DOSSIER" }
           - { label: "Show Surgical Strike Team Card", name: "show_strike_team", widget: "boolean", default: false }
+          - { label: "Bottom CTA Button Text", name: "cta_text", widget: "string", required: false, default: "BOOK A CALL" }
           - label: "Founder Dossier"
             name: "founder"
             widget: "object"
