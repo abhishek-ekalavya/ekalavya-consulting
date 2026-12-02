@@ -270,9 +270,9 @@ collections:
         fields:
           - { label: "Breadcrumb Tag", name: "breadcrumb", widget: "string" }
           - { label: "Page Title", name: "title", widget: "string" }
-          - { label: "Opening Line", name: "intro_line", widget: "string" }
-          - { label: "Bold Lead Sentence", name: "highlight_bold", widget: "text" }
-          - { label: "Supporting Sentence", name: "highlight_text", widget: "text" }
+          - { label: "Opening Line", name: "intro_line", widget: "string", required: false }
+          - { label: "Bold Lead Sentence", name: "highlight_bold", widget: "text", required: false }
+          - { label: "Supporting Sentence (Optional)", name: "highlight_text", widget: "text", required: false }
           - label: "Body Paragraphs"
             name: "paragraphs"
             widget: "list"
