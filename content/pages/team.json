@@ -1,6 +1,5 @@
 {
   "intro": "No junior account managers. No layers of coordinators between you and the work. You deal directly with senior marketers and specialists who have spent over 20 years building campaigns and growing brands in India and the Middle East.",
-  "show_strike_team": false,
   "founder": {
     "name": "Abhishek Bhowmick",
     "title": "Founder & Principal Growth Architect",
@@ -22,6 +21,8 @@
     "unit": "Strategic Governance Unit",
     "description": "Senior growth architects with 21+ years steering commercial P&L, brand positioning, and market penetration across tech, enterprise, and high-growth consumer categories."
   },
+  "cta_text": "BOOK A CALL",
+  "show_strike_team": false,
   "strike_team": {
     "badge": "03 • TACTICAL PRODUCTION",
     "title": "Surgical Execution Strike Team",
