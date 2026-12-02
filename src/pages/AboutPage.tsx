@@ -27,7 +27,7 @@ export const AboutPage: React.FC<AboutPageProps> = () => {
         <div className="mt-10 max-w-[720px] space-y-6 text-[16px] leading-[1.8] text-white/80">
           
           {about.intro_line && (
-            <p className="font-medium text-white/90">
+            <p className="font-bold text-white">
               {about.intro_line}
             </p>
           )}
@@ -38,7 +38,8 @@ export const AboutPage: React.FC<AboutPageProps> = () => {
                 <strong className="text-white font-bold">
                   {about.highlight_bold}
                 </strong>
-              )}{' '}
+              )}
+              {about.highlight_bold && about.highlight_text ? ' ' : ''}
               {about.highlight_text}
             </p>
           )}
