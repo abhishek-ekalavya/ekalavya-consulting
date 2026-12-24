@@ -8,7 +8,7 @@ interface PageMetadata {
   canonicalPath: string;
 }
 
-const SITE_ORIGIN = 'https://ekalavya-consulting.ai.studio';
+const SITE_ORIGIN = 'https://www.ekalavyaconsulting.com';
 
 export const PAGE_SEO_MAP: Record<string, PageMetadata> = {
   '/': {
@@ -107,12 +107,4 @@ export const SeoHead: React.FC = () => {
     // 5. Canonical link tag
     let canonicalLink = document.querySelector('link[rel="canonical"]');
     if (!canonicalLink) {
-      canonicalLink = document.createElement('link');
-      canonicalLink.setAttribute('rel', 'canonical');
-      document.head.appendChild(canonicalLink);
-    }
-    canonicalLink.setAttribute('href', canonicalUrl);
-  }, [pathname]);
-
-  return null;
-};
+      canonicalLink = document
