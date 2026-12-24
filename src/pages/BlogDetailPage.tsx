@@ -77,4 +77,29 @@ export const BlogDetailPage: React.FC<BlogDetailPageProps> = ({ onLockTarget }) 
   if (!post) {
     return (
       <div className="min-h-screen bg-[#0A1931] py-20 px-4 flex items-center justify-center text-center">
-        <div className="max-w-md mx
+        <div className="max-w-md mx-auto border border-[#1E293B] bg-[#0F172A] p-8 rounded-lg">
+          <h1 className="font-cinzel text-2xl font-bold text-white mb-4">DISPATCH NOT FOUND</h1>
+          <p className="text-sm text-white/70 mb-6 font-mono">
+            The requested dossier does not exist in the field intelligence archive.
+          </p>
+          <Link
+            to="/blogs"
+            className="inline-flex items-center gap-2 rounded bg-[#00FF88] px-6 py-3 font-mono text-xs font-bold text-[#0A1931] hover:bg-[#00ba76] transition-colors"
+          >
+            <ArrowLeft className="h-4 w-4" />
+            <span>RETURN TO FIELD DISPATCHES</span>
+          </Link>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <article className="min-h-screen bg-[#0A1931] text-white py-14 sm:py-20">
+      <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+        
+        {/* Top Navigation: Back to Blogs */}
+        <div className="mb-8 flex items-center justify-between">
+          <Link
+            to="/blogs"
+            className="group inline-flex items-center gap-2 font-mono text-xs font-bold tracking-wider
