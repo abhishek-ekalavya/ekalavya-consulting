@@ -31,4 +31,6 @@ export const BlogDetailPage: React.FC<BlogDetailPageProps> = ({ onLockTarget }) 
     }
     metaDesc.setAttribute('content', post.metaDesc);
 
-    // 3. Set
+        // 3. Set canonical URL
+    const canonicalUrl = `https://www.ekalavyaconsulting.com/blogs/${post.slug}`;
+
