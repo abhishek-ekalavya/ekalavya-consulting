@@ -49,4 +49,27 @@
     <lastmod>2026-09-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.ekalavyaconsulting.com/blogs/ai-sdr-that-books-meetings-while-you-sleep" />
+  </url>
+  <url>
+    <loc>https://www.ekalavyaconsulting.com/about</loc>
+    <lastmod>2026-09-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.ekalavyaconsulting.com/about" />
+  </url>
+  <url>
+    <loc>https://www.ekalavyaconsulting.com/team</loc>
+    <lastmod>2026-09-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.ekalavyaconsulting.com/team" />
+  </url>
+  <url>
+    <loc>https://www.ekalavyaconsulting.com/contact</loc>
+    <lastmod>2026-09-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.ekalavyaconsulting.com/contact" />
+  </url>
+</urlset>
