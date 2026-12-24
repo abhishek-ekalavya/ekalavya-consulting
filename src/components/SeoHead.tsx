@@ -107,4 +107,12 @@ export const SeoHead: React.FC = () => {
     // 5. Canonical link tag
     let canonicalLink = document.querySelector('link[rel="canonical"]');
     if (!canonicalLink) {
-      canonicalLink = document
+      canonicalLink = document.createElement('link');
+      canonicalLink.setAttribute('rel', 'canonical');
+      document.head.appendChild(canonicalLink);
+    }
+    canonicalLink.setAttribute('href', canonicalUrl);
+  }, [pathname]);
+
+  return null;
+};
