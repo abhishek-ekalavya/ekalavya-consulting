@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ekalavya-consulting.ai.studio/sitemap.xml
+Sitemap: https://www.ekalavyaconsulting.com/sitemap.xml
