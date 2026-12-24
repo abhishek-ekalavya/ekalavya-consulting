@@ -32,7 +32,7 @@ export const BlogDetailPage: React.FC<BlogDetailPageProps> = ({ onLockTarget }) 
     metaDesc.setAttribute('content', post.metaDesc);
 
     // 3. Set canonical URL
-    const canonicalUrl = `https://www.ekalavyaconsulting.com/blogs/${post.slug}`;
+   const canonicalUrl = `https://ekalavya-consulting.ai.studio/blogs/${post.slug}`;
     let canonicalLink = document.querySelector('link[rel="canonical"]');
     if (!canonicalLink) {
       canonicalLink = document.createElement('link');
