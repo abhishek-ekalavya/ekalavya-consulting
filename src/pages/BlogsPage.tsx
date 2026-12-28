@@ -105,14 +105,14 @@ export const BlogsPage: React.FC<BlogsPageProps> = ({ onLockTarget }) => {
           ))}
         </div>
 
-        {/* Bottom Lock Target CTA */}
+        {/* Bottom Book a Call CTA */}
         <div className="mt-16 flex justify-center">
           <button
             onClick={onLockTarget}
             className="group flex items-center gap-3 rounded bg-[#00D084] px-8 py-4 font-mono text-sm font-bold tracking-wider text-[#0A1931] shadow-xl shadow-[#00D084]/25 transition-all duration-200 hover:bg-[#00ba76] active:scale-[0.99]"
           >
             <Crosshair className="h-4 w-4 transition-transform duration-300 group-hover:rotate-90" />
-            <span>LOCK THE TARGET</span>
+            <span>BOOK A CALL</span>
           </button>
         </div>
 
