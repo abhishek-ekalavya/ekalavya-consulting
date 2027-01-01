@@ -326,6 +326,7 @@ export const getContentBlogs = (): BlogPost[] => {
       metaTitle: fileContent.title || '',
       metaDesc: fileContent.description || '',
       excerpt: fileContent.description || '',
+      image: fileContent.image || '',
       date: formattedDate,
       readTime: '6 MIN READ',
       htmlContent: markdownToHtml(fileContent.body || ''),
