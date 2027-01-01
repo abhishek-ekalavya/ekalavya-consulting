@@ -178,6 +178,36 @@ export const BlogDetailPage: React.FC<BlogDetailPageProps> = ({ onLockTarget }) 
               color: #00FF88;
               font-weight: 600;
             }
+            .blog-body .table-wrapper {
+              width: 100%;
+              overflow-x: auto;
+              margin: 2rem 0;
+              border: 1px solid #1E293B;
+              border-radius: 0.5rem;
+              background: #0F172A;
+            }
+            .blog-body table {
+              width: 100%;
+              border-collapse: collapse;
+              min-width: 600px;
+              font-size: 0.9rem;
+            }
+            .blog-body th,
+            .blog-body td {
+              padding: 0.85rem 1rem;
+              text-align: left;
+              border-bottom: 1px solid #1E293B;
+              vertical-align: top;
+            }
+            .blog-body th {
+              color: #00FF88;
+              font-weight: 700;
+              background: rgba(0, 255, 136, 0.06);
+              white-space: nowrap;
+            }
+            .blog-body tr:last-child td {
+              border-bottom: none;
+            }
           `}</style>
           <div 
             className="blog-body"
