@@ -244,6 +244,12 @@ export const getDossiers = (): DossierItem[] => {
   return list.sort((a, b) => (a.id || '').localeCompare(b.id || ''));
 };
 
+function formatInline(text: string): string {
+  return text
+    .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+    .replace(/\*(.*?)\*/g, '<em>$1</em>');
+}
+
 function markdownToHtml(md: string): string {
   if (!md) return '';
   if (/<[a-z][\s\S]*>/i.test(md)) return md;
@@ -251,25 +257,70 @@ function markdownToHtml(md: string): string {
   const lines = md.split('\n');
   const htmlParts: string[] = [];
   let paragraphBuffer: string[] = [];
+  let tableBuffer: string[] = [];
 
   const flushParagraph = () => {
     if (paragraphBuffer.length > 0) {
-      let text = paragraphBuffer.join(' ').trim();
+      const text = paragraphBuffer.join(' ').trim();
       if (text) {
-        text = text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
-        text = text.replace(/\*(.*?)\*/g, '<em>$1</em>');
-        htmlParts.push(`<p>${text}</p>`);
+        htmlParts.push(`<p>${formatInline(text)}</p>`);
       }
       paragraphBuffer = [];
     }
   };
 
+  const flushTable = () => {
+    if (tableBuffer.length === 0) return;
+
+    const parseRow = (row: string) =>
+      row
+        .trim()
+        .replace(/^\|/, '')
+        .replace(/\|$/, '')
+        .split('|')
+        .map((cell) => formatInline(cell.trim()));
+
+    // Filter out separator lines like | :--- | :--- |
+    const dataRows = tableBuffer.filter(
+      (line) => !/^\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)+\|?$/.test(line.trim())
+    );
+
+    if (dataRows.length > 0) {
+      const headerCells = parseRow(dataRows[0]);
+      const bodyRows = dataRows.slice(1).map(parseRow);
+
+      const thead = `<thead><tr>${headerCells.map((c) => `<th>${c}</th>`).join('')}</tr></thead>`;
+      const tbody =
+        bodyRows.length > 0
+          ? `<tbody>${bodyRows
+              .map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join('')}</tr>`)
+              .join('')}</tbody>`
+          : '';
+
+      htmlParts.push(`<div class="table-wrapper"><table>${thead}${tbody}</table></div>`);
+    }
+
+    tableBuffer = [];
+  };
+
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i].trim();
+
     if (!line) {
+      flushTable();
       flushParagraph();
       continue;
     }
+
+    // Detect Markdown table row
+    if (line.startsWith('|') && line.endsWith('|')) {
+      flushParagraph();
+      tableBuffer.push(line);
+      continue;
+    } else if (tableBuffer.length > 0) {
+      flushTable();
+    }
+
     if (line.startsWith('# ')) {
       flushParagraph();
       htmlParts.push(`<h1>${line.slice(2).trim()}</h1>`);
@@ -281,12 +332,13 @@ function markdownToHtml(md: string): string {
       htmlParts.push(`<h3>${line.slice(4).trim()}</h3>`);
     } else if (line.startsWith('- ')) {
       flushParagraph();
-      let text = line.slice(2).trim().replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
-      htmlParts.push(`<p>&bull; ${text}</p>`);
+      htmlParts.push(`<p>&bull; ${formatInline(line.slice(2).trim())}</p>`);
     } else {
       paragraphBuffer.push(line);
     }
   }
+
+  flushTable();
   flushParagraph();
   return htmlParts.join('\n');
 }
