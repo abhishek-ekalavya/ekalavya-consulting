@@ -237,4 +237,40 @@ export const BlogDetailPage: React.FC<BlogDetailPageProps> = ({ onLockTarget }) 
         {/* Strategic Next Step CTA Card */}
         <div className="rounded-xl border border-[#00FF88]/30 bg-gradient-to-b from-[#0F172A] to-[#0A1931] p-8 sm:p-10 text-center shadow-2xl shadow-[#00FF88]/10 relative overflow-hidden">
           {/* Subtle tactical corner markers */}
-          <div className="absolute top-3 left-3 font-mono
+          <div className="absolute top-3 left-3 font-mono text-[9px] text-[#00FF88]/50">
+            [ MANDATE ACTION ]
+          </div>
+          <div className="absolute bottom-3 right-3 font-mono text-[9px] text-[#00FF88]/50">
+            STATUS: ACTIVE
+          </div>
+
+          <h3 className="font-cinzel text-2xl sm:text-3xl font-bold text-white mb-3">
+            Stop Guessing. Deploy Fractional Leadership.
+          </h3>
+          <p className="text-sm sm:text-base text-white/75 max-w-xl mx-auto mb-8 font-sans">
+            Whether you need comprehensive Fractional CMO governance or specialized execution strike teams, we build and own your marketing outcome.
+          </p>
+
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <Link
+              to="/contact"
+              onClick={onLockTarget}
+              className="group inline-flex items-center justify-center gap-3 rounded bg-[#00FF88] px-9 py-4 font-mono text-sm font-bold tracking-wider text-[#0A1931] shadow-xl shadow-[#00FF88]/20 transition-all duration-200 hover:bg-[#00ba76] active:scale-[0.99] w-full sm:w-auto"
+            >
+              <Crosshair className="h-4 w-4 transition-transform duration-300 group-hover:rotate-90" />
+              <span>LOCK THE TARGET</span>
+            </Link>
+
+            <Link
+              to="/blogs"
+              className="inline-flex items-center justify-center gap-2 rounded border border-white/20 bg-white/5 px-6 py-4 font-mono text-sm font-semibold tracking-wider text-white/80 hover:bg-white/10 hover:text-white transition-colors w-full sm:w-auto"
+            >
+              <span>VIEW ALL FIELD DISPATCHES</span>
+            </Link>
+          </div>
+        </div>
+
+      </div>
+    </article>
+  );
+};
